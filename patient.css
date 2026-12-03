@@ -66,7 +66,6 @@
   box-shadow: inset 3px 0 #348cdf;
 }
 
-/* Separate core care pages from the safety and lifestyle tools. */
 .patient-nav a:nth-child(4) {
   margin-top: 20px;
   position: relative;
@@ -81,11 +80,11 @@
   font-weight: 700;
   letter-spacing: .06em;
 }
-.patient-nav a:nth-child(6) {
+.patient-nav a:nth-child(7) {
   margin-top: 18px;
   position: relative;
 }
-.patient-nav a:nth-child(6)::before {
+.patient-nav a:nth-child(7)::before {
   position: absolute;
   top: -16px;
   left: 12px;
@@ -122,7 +121,94 @@
   margin-bottom: 24px;
 }
 
-/* Keep the existing mobile tab bar compact; desktop uses the full sidebar. */
+/* Provenance and evidence upload: static prototype stores these only in this browser. */
+.patient-upload-page h2 { color: #263c55; }
+.upload-disclaimer,
+.upload-production-note {
+  padding: 16px 18px;
+  border: 1px solid #f1dfb5;
+  border-radius: 15px;
+  background: #fff9eb;
+  color: #665739;
+  line-height: 1.7;
+}
+.upload-disclaimer strong,
+.upload-production-note strong { color: #624814; }
+.upload-disclaimer p,
+.upload-production-note p { margin: 5px 0 0; }
+.patient-upload-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, .75fr);
+  align-items: start;
+  gap: 20px;
+  margin-top: 20px;
+}
+.upload-card,
+.source-guide,
+.health-source-list-panel {
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, .96);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: var(--patient-shadow, 0 14px 36px rgba(39, 72, 108, .085));
+}
+.upload-card .form-grid { margin-top: 20px; }
+.upload-card input[type="file"] { padding: 9px; }
+.upload-card .form-field small { color: #75869a; font-weight: 400; line-height: 1.6; }
+.evidence-preview:empty { display: none; }
+.evidence-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #667991;
+  font-size: 13px;
+}
+.evidence-preview img,
+.health-source-evidence {
+  width: 92px;
+  height: 74px;
+  object-fit: cover;
+  border: 1px solid #e1eaf2;
+  border-radius: 10px;
+}
+.source-guide ul {
+  display: grid;
+  gap: 14px;
+  padding-left: 20px;
+  color: #657990;
+  line-height: 1.7;
+}
+.source-guide li strong { color: #344a62; }
+.upload-production-note { margin-top: 20px; font-size: 13px; }
+.health-source-list-panel { margin-top: 24px; }
+.health-records-empty { color: #78899d; }
+.health-records-empty[hidden] { display: none; }
+.health-record-list { display: grid; gap: 12px; }
+.health-source-record {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px 18px;
+  padding: 16px;
+  border: 1px solid #e7eef5;
+  border-radius: 14px;
+  background: #fbfdff;
+}
+.health-source-record h3 { margin: 0 0 6px; font-size: 16px; }
+.health-source-record p { margin: 4px 0; color: #566d84; line-height: 1.6; }
+.health-source-record small { display: block; color: #7a8b9e; line-height: 1.6; }
+.health-source-note { grid-column: 1 / -1; }
+.health-source-evidence { grid-column: 2; grid-row: 1 / span 2; width: 112px; height: 92px; }
+.health-source-delete {
+  justify-self: start;
+  padding: 7px 10px;
+  border: 1px solid #e2eaf2;
+  border-radius: 9px;
+  background: #fff;
+  color: #657990;
+  cursor: pointer;
+}
+
 @media (max-width: 760px) {
   .patient-header {
     position: relative !important;
@@ -156,14 +242,18 @@
     white-space: nowrap;
   }
   .patient-nav a:nth-child(4),
-  .patient-nav a:nth-child(6) { margin-top: 0; }
+  .patient-nav a:nth-child(7) { margin-top: 0; }
   .patient-nav a:nth-child(4)::before,
-  .patient-nav a:nth-child(6)::before { content: none; }
+  .patient-nav a:nth-child(7)::before { content: none; }
   .patient-main {
     width: min(100% - 28px, 680px) !important;
     margin: 0 auto 88px !important;
     padding-top: 22px;
   }
+  .patient-upload-grid { grid-template-columns: 1fr; }
+  .upload-card,
+  .source-guide,
+  .health-source-list-panel { padding: 19px; }
 }
 
 @media (min-width: 761px) and (max-width: 1020px) {
