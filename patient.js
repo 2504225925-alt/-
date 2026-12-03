@@ -25,7 +25,8 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast.timer = window.setTimeout(() => toast.classList.remove('visible'), 2600);
   }
 
-  // Keep the new patient journeys reachable from every existing patient page.
+  // Add dedicated pages to the patient workspace sidebar without crowding the
+  // mobile tab bar or duplicating every destination on the home dashboard.
   const featureLinks = [
     ['patient-geofence.html', '电子围栏'],
     ['patient-fall.html', '跌倒守护'],
@@ -42,34 +43,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
-  document.querySelectorAll('.mobile-bottom-nav').forEach((nav) => {
-    featureLinks.forEach(([href, label]) => {
-      if (!nav.querySelector(`a[href="${href}"]`)) {
-        const link = document.createElement('a');
-        link.href = href;
-        link.innerHTML = `＋<span>${label}</span>`;
-        nav.append(link);
-      }
-    });
-  });
-  const quickGrid = document.querySelector('.quick-grid');
-  if (quickGrid && document.querySelector('.welcome-card')) {
-    featureLinks.forEach(([href, label], index) => {
-      if (quickGrid.querySelector(`a[href="${href}"]`)) return;
-      const card = document.createElement('a');
-      card.className = 'quick-card';
-      card.href = href;
-      const icon = document.createElement('span');
-      icon.className = 'quick-icon blue-icon';
-      icon.textContent = ['◎', '⌁', '✦', '▧'][index];
-      const title = document.createElement('strong');
-      title.textContent = label;
-      const detail = document.createElement('small');
-      detail.textContent = '查看详情与互动';
-      card.append(icon, title, detail);
-      quickGrid.append(card);
-    });
-  }
 
   document.querySelectorAll('[data-reminder]').forEach((checkbox) => {
     let saved = {};
