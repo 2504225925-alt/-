@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f8fc" />
+    <title>健康数据上传 · 智慧养老</title>
+    <link rel="stylesheet" href="patient.css" />
+  </head>
+  <body class="patient-body">
+    <header class="patient-header">
+      <a class="patient-brand" href="patient.html"><span class="patient-logo">智</span><span><strong>智慧养老</strong><small>患者服务中心</small></span></a>
+      <nav class="patient-nav" aria-label="患者导航">
+        <a href="patient.html">首页</a><a href="patient-health.html">健康记录</a><a class="selected" href="patient-upload.html" aria-current="page">健康数据上传</a><a href="patient-service.html">照护服务</a>
+      </nav>
+      <a class="management-link" href="index.html">管理端 ↗</a>
+      <a class="logout-link" href="login.html">退出</a>
+    </header>
+
+    <main class="patient-main patient-upload-page">
+      <div class="page-intro">
+        <span class="section-label">MY HEALTH DATA</span>
+        <h1>健康数据上传</h1>
+        <p>填写测量值和来源信息，可附上设备照片、报告截图或纸质记录照片，方便家属与服务团队了解数据依据。</p>
+      </div>
+
+      <section class="upload-disclaimer" aria-label="数据和隐私说明">
+        <strong>当前为本地演示，不会上传到网站服务器</strong>
+        <p>记录与图片只保存在当前浏览器的 localStorage 中，其他设备和浏览器看不到。来源由填写者申报，图片仅作参考凭证，系统不会验证真实性，也不用于医疗判断。请勿在公开演示站上传可识别个人身份的真实病历或敏感信息。</p>
+      </section>
+
+      <section class="patient-upload-grid">
+        <article class="content-card upload-card">
+          <div class="section-heading">
+            <div><span class="section-label">NEW RECORD</span><h2>添加一条健康记录</h2></div>
+            <span class="pill pill-blue">来源必填</span>
+          </div>
+          <form id="health-record-form" class="form-grid">
+            <label class="form-field">指标类型
+              <select name="type" required>
+                <option value="">请选择</option><option>血压</option><option>心率</option><option>血氧</option><option>体温</option><option>血糖</option><option>体重</option><option>睡眠</option><option>其他</option>
+              </select>
+            </label>
+            <label class="form-field">测量值
+              <input name="value" type="text" maxlength="40" placeholder="例如 118/76 或 72" required />
+            </label>
+            <label class="form-field">单位
+              <input name="unit" type="text" maxlength="20" placeholder="例如 mmHg、次/分" required />
+            </label>
+            <label class="form-field">测量时间
+              <input name="measuredAt" type="datetime-local" required />
+            </label>
+            <label class="form-field">数据来源类型
+              <select name="sourceType" required>
+                <option value="">请选择来源</option><option>家用测量设备</option><option>医疗机构报告</option><option>手工测量记录</option><option>其他来源</option>
+              </select>
+            </label>
+            <label class="form-field">来源名称 / 设备名称
+              <input name="sourceName" type="text" maxlength="80" placeholder="例如 家用电子血压计、社区卫生服务中心" required />
+            </label>
+            <label class="form-field full">图片凭证（选填）
+              <input name="evidence" type="file" accept="image/*" />
+              <small>可选上传设备读数、检查报告或纸质记录的照片；单张不超过 8 MB，图片会缩小后保存在本机浏览器。</small>
+            </label>
+            <div id="evidence-preview" class="evidence-preview full" aria-live="polite"></div>
+            <label class="form-field full">备注（选填）
+              <textarea name="note" maxlength="300" placeholder="可说明测量环境、报告日期等，不要填写不必要的身份信息"></textarea>
+            </label>
+            <button class="button form-submit" type="submit">保存到本机</button>
+          </form>
+        </article>
+
+        <aside class="content-card source-guide">
+          <span class="section-label">DATA PROVENANCE</span>
+          <h2>建议保留哪些来源信息？</h2>
+          <ul>
+            <li><strong>谁 / 什么测的：</strong>设备名称、医疗机构或手工测量。</li>
+            <li><strong>何时测的：</strong>记录实际测量时间，不要用上传时间代替。</li>
+            <li><strong>凭证图片：</strong>可拍设备屏幕或报告关键数据，尽量避开姓名、证件号和地址。</li>
+            <li><strong>核验状态：</strong>本原型统一标为“用户提交，尚未核验”。有图片不等于已验证。</li>
+          </ul>
+          <div class="upload-production-note"><strong>要真正上传到 Web 服务器</strong><p>需要后端接口接收表单和图片，再存入受控对象存储/数据库，并用登录权限、HTTPS、访问控制、审计和删除机制保护。当前静态站点没有这些能力。</p></div>
+        </aside>
+      </section>
+
+      <section class="content-card patient-section health-source-list-panel">
+        <div class="section-heading">
+          <div><span class="section-label">SAVED RECORDS</span><h2>本机已保存的记录</h2></div>
+          <button id="export-health-records" class="button button-outline" type="button">导出 JSON</button>
+        </div>
+        <p id="health-records-empty" class="health-records-empty">还没有上传记录。保存后会在这里显示测量值、来源、上传时间和图片凭证。</p>
+        <div id="health-record-list" class="health-record-list"></div>
+      </section>
+      <footer class="patient-footer">本地演示数据 · 未上传服务器 · 未经核验，不用于诊断或治疗</footer>
+    </main>
+
+    <nav class="mobile-bottom-nav" aria-label="移动端导航"><a href="patient.html">⌂<span>首页</span></a><a href="patient-health.html">♡<span>健康</span></a><a href="patient-service.html">▦<span>服务</span></a><a href="index.html">▣<span>管理端</span></a></nav>
+    <script src="patient.js"></script>
+  </body>
+</html>
