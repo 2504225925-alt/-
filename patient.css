@@ -1,172 +1,180 @@
-/* Visual refresh: warmer layered palette and stronger card hierarchy for older adults. */
-:root {
-  color: #24364d;
-  font-size: 16px;
-  --patient-blue: #287fd5;
-  --patient-teal: #35a991;
-  --patient-violet: #8375d8;
-  --patient-amber: #cf9138;
-  --patient-shadow: 0 14px 36px rgba(39, 72, 108, 0.085);
-}
-
-body.patient-body {
-  background:
-    radial-gradient(ellipse at 92% 6%, rgba(112, 186, 239, 0.18), transparent 27rem),
-    radial-gradient(ellipse at 7% 55%, rgba(123, 212, 184, 0.12), transparent 24rem),
-    linear-gradient(145deg, #f1f7fd 0%, #f8fbff 48%, #eff8f5 100%);
-  color: #24364d;
+/* Patient portal workspace: a clear, admin-style multi-page navigation. */
+.patient-body {
+  min-height: 100vh;
 }
 
 .patient-header {
-  border-bottom: 1px solid rgba(219, 231, 243, 0.9);
-  box-shadow: 0 5px 22px rgba(37, 68, 104, 0.055);
+  position: fixed !important;
+  z-index: 30;
+  inset: 0 auto 0 0;
+  width: 252px;
+  min-height: 100vh;
+  padding: 24px 16px 18px;
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch !important;
+  justify-content: flex-start;
+  gap: 20px;
+  overflow-y: auto;
+  border: 0 !important;
+  border-right: 1px solid #e3ebf3 !important;
+  border-radius: 0 !important;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 8px 0 32px rgba(37, 68, 104, 0.06) !important;
+  backdrop-filter: blur(16px);
 }
+
+.patient-brand {
+  flex: 0 0 auto;
+  margin: 0 4px 8px;
+}
+
+.patient-nav {
+  display: flex !important;
+  flex: 1 0 auto;
+  flex-direction: column;
+  align-items: stretch !important;
+  justify-content: flex-start;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 0;
+}
+
+.patient-nav a {
+  display: flex !important;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  color: #53677d;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: normal;
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+
+.patient-nav a:hover {
+  color: #2478c8;
+  background: #f0f6fc;
+  transform: translateX(2px);
+}
+
+.patient-nav a.selected {
+  color: #176bc0;
+  background: linear-gradient(110deg, #e8f3ff, #f0f8ff);
+  box-shadow: inset 3px 0 #348cdf;
+}
+
+/* Separate core care pages from the safety and lifestyle tools. */
+.patient-nav a:nth-child(4) {
+  margin-top: 20px;
+  position: relative;
+}
+.patient-nav a:nth-child(4)::before {
+  position: absolute;
+  top: -17px;
+  left: 12px;
+  color: #8a9aab;
+  content: "安全守护";
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+.patient-nav a:nth-child(6) {
+  margin-top: 18px;
+  position: relative;
+}
+.patient-nav a:nth-child(6)::before {
+  position: absolute;
+  top: -16px;
+  left: 12px;
+  color: #8a9aab;
+  content: "健康与生活";
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+.patient-header > .management-link,
+.patient-header > .logout-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 0 0 auto;
+  min-height: 42px;
+  margin: 0 !important;
+  padding: 0 12px;
+  border-radius: 11px;
+  text-decoration: none;
+}
+.patient-header > .management-link { background: #eff7ff; }
+.patient-header > .logout-link { color: #75869a; }
 
 .patient-main {
-  width: min(1180px, calc(100% - 48px));
+  width: min(1320px, calc(100% - 292px)) !important;
+  max-width: none !important;
+  margin: 0 20px 0 272px !important;
+  padding-top: 30px;
 }
 
-.welcome-card {
-  min-height: 230px;
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  background:
-    radial-gradient(circle at 83% 18%, rgba(255, 255, 255, 0.18) 0 3px, transparent 4px),
-    linear-gradient(112deg, #277bd4 0%, #378fe0 48%, #42b3ad 100%);
-  box-shadow: 0 22px 48px rgba(48, 130, 202, 0.22);
+.patient-main > .page-intro {
+  margin-bottom: 24px;
 }
 
-.welcome-card::before {
-  position: absolute;
-  right: -4%;
-  bottom: -230px;
-  width: 380px;
-  height: 380px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 50%;
-  box-shadow: 0 0 0 32px rgba(255, 255, 255, 0.045), 0 0 0 68px rgba(255, 255, 255, 0.035);
-  content: "";
-  pointer-events: none;
-}
-
-.welcome-card::after {
-  right: 16%;
-  top: -190px;
-  width: 330px;
-  height: 330px;
-  opacity: 0.75;
-}
-
-.patient-section {
-  margin-top: 36px;
-}
-
-.health-card,
-.appointment-card,
-.reminder-card,
-.content-card,
-.quick-card,
-.order-card,
-.help-panel {
-  border-color: rgba(255, 255, 255, 0.96);
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: var(--patient-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.96);
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
-}
-
-.health-card:hover,
-.appointment-card:hover,
-.reminder-card:hover,
-.content-card:hover,
-.quick-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 20px 42px rgba(39, 72, 108, 0.12);
-}
-
-.health-card {
-  position: relative;
-  overflow: hidden;
-  min-height: 190px;
-}
-
-.health-card::after {
-  position: absolute;
-  top: -34px;
-  right: -30px;
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-  background: rgba(83, 164, 232, 0.065);
-  content: "";
-}
-
-.health-card.pressure-card::after { background: rgba(237, 139, 114, 0.08); }
-.health-card.sleep-card::after { background: rgba(131, 117, 216, 0.08); }
-.health-icon { width: 44px; height: 44px; border-radius: 14px; }
-.health-name { font-size: 15px; }
-.health-card strong { font-size: 32px; }
-.health-card strong small { font-size: 14px; }
-.health-status { font-size: 13px; }
-.health-note { font-size: 12px; }
-
-.section-label { font-size: 11px; color: #7186a1; }
-.section-heading h2 { font-size: 23px; }
-.updated { font-size: 13px; }
-
-.appointment-card,
-.reminder-card,
-.content-card {
-  border-radius: 20px;
-}
-
-.appointment-card { background: linear-gradient(145deg, #fff 0%, #f5faff 100%); }
-.reminder-card { background: linear-gradient(145deg, #fff 0%, #fffaf0 100%); }
-.appointment-icon,
-.reminder-icon { width: 44px; height: 44px; border-radius: 14px; }
-.appointment-card h3 { font-size: 21px; }
-.appointment-card p { font-size: 14px; }
-.staff-row strong { font-size: 14px; }
-.staff-row small { font-size: 12px; }
-.reminder-title h3 { font-size: 18px; }
-.reminder-title p { font-size: 13px; }
-.reminder-item strong { font-size: 14px; }
-.reminder-item small { font-size: 12px; }
-
-.quick-card {
-  min-height: 148px;
-  border-radius: 19px;
-}
-.quick-card:nth-child(3n + 1) { background: linear-gradient(145deg, #fff, #f0f7ff); }
-.quick-card:nth-child(3n + 2) { background: linear-gradient(145deg, #fff, #eff9f5); }
-.quick-card:nth-child(3n) { background: linear-gradient(145deg, #fff, #f7f3ff); }
-.quick-card strong { font-size: 15px; }
-.quick-card small { font-size: 13px; }
-
-.patient-section .content-card {
-  padding: 25px;
-}
-
-.patient-footer { font-size: 12px; }
-
+/* Keep the existing mobile tab bar compact; desktop uses the full sidebar. */
 @media (max-width: 760px) {
-  :root { font-size: 16px; }
-  .patient-main { width: min(100% - 28px, 560px); }
-  .welcome-card { min-height: 0; padding: 26px 22px; }
-  .welcome-card h1 { font-size: 30px; }
-  .welcome-card p { font-size: 16px; }
-  .welcome-kicker { font-size: 15px; }
-  .section-heading h2 { font-size: 22px; }
-  .health-card { padding: 18px; }
-  .health-card strong { font-size: 30px; }
-  .health-name { font-size: 16px; }
-  .health-status { font-size: 14px; }
-  .quick-card { min-height: 108px; }
+  .patient-header {
+    position: relative !important;
+    inset: auto;
+    width: 100%;
+    min-height: 0;
+    max-height: none;
+    padding: 12px 14px 10px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center !important;
+    gap: 8px 12px;
+    overflow: visible;
+    border-right: 0 !important;
+    border-bottom: 1px solid #e3ebf3 !important;
+  }
+  .patient-brand { margin: 0 auto 0 0; }
+  .patient-nav {
+    order: 3;
+    flex: 1 0 100%;
+    flex-direction: row;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 4px 0 2px;
+    scrollbar-width: thin;
+  }
+  .patient-nav a {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 0 12px;
+    white-space: nowrap;
+  }
+  .patient-nav a:nth-child(4),
+  .patient-nav a:nth-child(6) { margin-top: 0; }
+  .patient-nav a:nth-child(4)::before,
+  .patient-nav a:nth-child(6)::before { content: none; }
+  .patient-main {
+    width: min(100% - 28px, 680px) !important;
+    margin: 0 auto 88px !important;
+    padding-top: 22px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1020px) {
+  .patient-header { width: 220px; }
+  .patient-main {
+    width: calc(100% - 244px) !important;
+    margin-left: 232px !important;
+    margin-right: 12px !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+  .patient-nav a { transition: none; }
 }
