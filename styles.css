@@ -1,3 +1,5 @@
+@import url("admin-actions.css");
+
 /* Visual refresh: layered surfaces, richer accents and restrained motion. */
 :root {
   --primary: #267be0;
